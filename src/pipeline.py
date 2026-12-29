@@ -20,6 +20,7 @@ class DataAnalyzer:
     def extract_features(self, image_path):
         with np.load(image_path) as archive:
             images = archive["images"]
+            # 이미지 축을 유지하고 높이, 너비, RGB 축만 한 번에 집계한다.
             features = pd.DataFrame({
                 "article_id": archive["article_ids"].astype(str),
                 "image_mean": images.mean(axis=(1, 2, 3)),
@@ -30,6 +31,10 @@ class DataAnalyzer:
         self.df["word_count"] = self.df["product_name"].str.split().str.len()
         self.df["amount"] = self.df["price"]
         return self.df
+
+    def handle_missing(self, strategy="median", group_col="product_type_name"):
+        """상품 설명과 이미지 통계를 그룹별로 대치한다."""
+        return self.handle_missing_values(strategy=strategy, group_col=group_col)
 
     def handle_missing_values(self, strategy="median", group_col="product_type_name"):
         if strategy not in ("median", "mean"):
@@ -65,6 +70,8 @@ class DataAnalyzer:
         return self.df[columns].describe().T
 
     def calculate_rfm(self, customer_col="customer_id", date_col="order_date", amount_col="amount"):
+        if amount_col == "amount" and amount_col not in self.df:
+            amount_col = "price"
         dates = pd.to_datetime(self.df[date_col]).dt.normalize()
         reference = dates.max() + pd.Timedelta(days=1)
         customers = self.df.assign(purchase_day=dates).groupby(customer_col).agg(

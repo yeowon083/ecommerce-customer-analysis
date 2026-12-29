@@ -1,0 +1,14 @@
+[1] import sys · 출력 0개
+[2] analyzer = DataAnalyzer( · 출력 2개
+[3] print("데이터 구조:", df.shape) · 출력 1개
+[4] df.describe() · 출력 1개
+[5] df.isnull().sum() · 출력 1개
+[6] print("고객 수:", df["customer_id"].nunique()) · 출력 1개
+[7] import numpy as np · 출력 2개
+[8] clean = analyzer.handle_missing(strategy='median') · 출력 6개
+[9] sns.set_theme(style='whitegrid') · 출력 1개
+[10] display(metrics.corr()['price'][['image_mean','image_std','word_count']]) · 출력 2개
+[11] rfm = analyzer.calculate_rfm() · 출력 3개
+[12] assert len(clean) == 4743 and len(rfm) == 200 · 출력 1개
+전체 12개 셀 실행 완료 · 오류 0건
+검증 완료 · 거래 4743 고객 200 고객군 5
