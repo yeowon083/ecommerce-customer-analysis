@@ -54,7 +54,7 @@ plt.show()
    .venv\Scripts\python -m pip install -r requirements.txt
    ```
 
-2. 코디세이 미션에서 제공한 orders.csv와 product_images.npz를 data 폴더에 넣는다. 재배포 제한으로 원본은 Git에서 제외했다.
+2. Kaggle의 H&M Personalized Fashion Recommendations 데이터셋에서 추출 및 가공한 orders.csv와 product_images.npz를 data 폴더에 넣는다. 데이터 재배포 제한을 고려하여 해당 파일은 Git에서 제외했다.
 3. VS Code에서 [분석 보고서](notebooks/analysis_report.ipynb)를 열고 .venv 커널로 Run All을 실행한다. 한글 그래프는 맑은 고딕을 사용한다.
 
 ## 분석 기준
@@ -103,7 +103,17 @@ VIP는 구매금액 비중이 커 먼저 검증한다. 이탈 위험 고액 고�
 
 분석일 이전 180일간 거래한 고객 중 이후 60일간 구매가 없으면 이탈 후보로 정의한다. 최근 구매 경과일, 구매일 수, 누적금액, 평균 구매 간격, 상품 범주 수와 채널 비중을 기준일 이전 기록으로 계산한다. 60일의 추적 기간이 확보된 과거 기준일만 사용하고 학습 기간과 평가 기간이 겹치지 않게 나눈다. 고객 200명으로는 추정 오차가 클 수 있어 추가 고객을 확보한 뒤 상위 위험 고객 10%의 실제 미구매 비율을 기존 R 점수 기준과 비교한다.
 
-코디세이 A1-1 제공 샘플 orders.csv에는 고객과 상품 식별자, 거래일, 가격, 상품명 등 10개 열이 있다. product_images.npz의 32×32 RGB 배열을 article_id로 연결했다.
+### 데이터 출처 및 구성
+
+- 데이터셋: H&M Personalized Fashion Recommendations
+- 출처: [Kaggle](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data)
+
+원본 데이터셋에서 고객 200명의 거래 기록을 추출하고 상품 정보를 결합하여 분석용 데이터셋을 구성했다.
+
+- orders.csv: 거래 데이터 4,743행, 10개 컬럼
+- product_images.npz: 상품 이미지 3,584장의 NumPy 배열 (3584, 32, 32, 3)
+
+상품 이미지는 32×32 RGB 배열로 가공하고 article_id를 기준으로 거래 데이터와 결합했다.
 
 ## 고객군별 실행 제안
 
